@@ -14,5 +14,11 @@ AnnotationEnabled=0
 DoLibraryUpdate=0
 DoDatabaseUpdate=0
 
+[Document2]
+DocumentPath=01_CreateSymbols.pas
+AnnotationEnabled=0
+DoLibraryUpdate=0
+DoDatabaseUpdate=0
+
 [Generic_ScriptingSystem]
-StartProcName=00_InspectSchLib.pas>InspectSchLib
+StartProcName=01_CreateSymbols.pas>CreateSymbols
