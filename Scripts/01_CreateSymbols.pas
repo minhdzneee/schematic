@@ -656,7 +656,7 @@ Var
 Begin
     MaxW := 0;
     MaxH := 0;
-    For Part := 1 To Src.PartCountNoPart0 Do
+    For Part := 1 To Src.PartCount Do
     Begin
         It := Src.SchIterator_Create;
         Try
@@ -726,7 +726,7 @@ Begin
     End;
     If Ref = Jack01 Then Info := 'J1: 1 GND- to PGND, 2 VCC+ to VIN_RAW';
     C := NewPart01(Ref, Prefix, Info);
-    If Src.PartCountNoPart0 > 1 Then C.PartCountNoPart0 := Src.PartCountNoPart0;
+    If Src.PartCount > 1 Then C.PartCount := Src.PartCount;
     If Shift01(Src, DX, DY) Then
     Begin
         Stage := 'Copy and align primitives for ' + Ref;
@@ -912,7 +912,7 @@ Begin
                 If K < 0 Then Raise('Unexpected pin');
                 If Expected.Strings[K] <> Identity Then Raise('Case mismatch');
                 If P.IsHidden Or (P.OwnerPartDisplayMode <> 0) Then Raise('Invisible pin');
-                If (P.OwnerPartId < 1) Or (P.OwnerPartId > C.PartCountNoPart0) Then
+                If (P.OwnerPartId < 1) Or (P.OwnerPartId > C.PartCount) Then
                     Raise('Wrong part number');
                 Seen.Add(Identity);
                 End01(P, X, Y);
